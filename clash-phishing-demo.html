@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clash Royale – Získej 1000 GEMŮ ZDARMA!</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cr-blue: #1a3a6e;
+    --cr-gold: #f5c518;
+    --cr-orange: #e8821a;
+    --cr-red: #c0392b;
+    --cr-purple: #6c2fa3;
+    --cr-gem: #00e5ff;
+    --cr-dark: #0d1f3c;
+    --cr-light: #e8f4fd;
+    --warning-red: #ff3b3b;
+    --warning-bg: #fff0f0;
+    --highlight-aura: rgba(255, 60, 60, 0.18);
+    --safe-green: #1dc46b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Rajdhani', sans-serif;
+    background: linear-gradient(160deg, #0d1b3e 0%, #1a3a6e 50%, #0d1b3e 100%);
+    min-height: 100vh;
+    color: #fff;
+    overflow-x: hidden;
+  }
+
+  /* ─── WORKSHOP BANNER ─── */
+  .workshop-banner {
+    background: linear-gradient(90deg, #1a1a2e, #16213e, #1a1a2e);
+    border-bottom: 3px solid var(--cr-gold);
+    padding: 10px 20px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--cr-gold);
+    letter-spacing: 1px;
+    font-weight: 700;
+    text-transform: uppercase;
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+  }
+  .workshop-banner span { color: #fff; font-weight: 400; }
+
+  /* ─── PHISHING HIGHLIGHTS ─── */
+  .phish {
+    cursor: pointer;
+    position: relative;
+    border-radius: 4px;
+    transition: all 0.2s;
+  }
+  .phish::after {
+    content: '⚠️ Klikni pro vysvětlení';
+    position: absolute;
+    bottom: 110%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--warning-red);
+    color: #fff;
+    font-size: 0.7rem;
+    padding: 4px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    z-index: 100;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+  }
+  .phish:hover::after { opacity: 1; }
+  .phish:hover { outline: 3px dashed var(--warning-red); outline-offset: 3px; background: var(--highlight-aura); }
+
+  /* ─── HERO ─── */
+  .hero {
+    text-align: center;
+    padding: 30px 20px 10px;
+    position: relative;
+  }
+
+  .logo-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 6px;
+  }
+
+  .logo-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    flex-shrink: 0;
+  }
+  .logo-icon img { width: 100%; height: 100%; object-fit: cover; }
+
+  .logo-text {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.9rem;
+    font-weight: 900;
+    color: var(--cr-gold);
+    text-shadow: 0 0 20px rgba(245,197,24,0.6), 2px 2px 0 #7a4e00;
+    line-height: 1.1;
+  }
+  .logo-text .royale { color: #fff; }
+
+  .hero-subtitle {
+    font-size: 0.85rem;
+    color: #8ab4d6;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+
+  /* ─── COUNTDOWN ─── */
+  .countdown-bar {
+    background: rgba(0,0,0,0.35);
+    border: 2px solid var(--warning-red);
+    border-radius: 12px;
+    padding: 10px 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+    animation: pulse-border 1.5s infinite;
+  }
+  @keyframes pulse-border {
+    0%,100% { border-color: var(--warning-red); box-shadow: 0 0 0 0 rgba(255,59,59,0.4); }
+    50% { border-color: #ff7b7b; box-shadow: 0 0 0 8px rgba(255,59,59,0); }
+  }
+  .countdown-label { font-size: 0.8rem; color: #f5c518; text-transform: uppercase; letter-spacing: 1px; }
+  .countdown-digits { font-size: 1.6rem; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
+  .countdown-digits span { color: var(--warning-red); }
+
+  /* ─── MAIN CARD ─── */
+  .card {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 16px 60px;
+  }
+
+  .prize-box {
+    background: linear-gradient(135deg, #0e2147, #1c4080);
+    border: 3px solid var(--cr-gold);
+    border-radius: 20px;
+    padding: 28px 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5), 0 0 60px rgba(245,197,24,0.1);
+    position: relative;
+    overflow: hidden;
+  }
+  .prize-box::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 180px; height: 180px;
+    background: radial-gradient(circle, rgba(245,197,24,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .prize-header {
+    text-align: center;
+    margin-bottom: 22px;
+  }
+  .prize-badge {
+    background: linear-gradient(135deg, var(--cr-orange), #e84e0e);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 12px rgba(232,130,26,0.5);
+  }
+  .prize-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: var(--cr-gold);
+    text-shadow: 0 0 30px rgba(245,197,24,0.8), 2px 2px 0 #7a4e00;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .gem-icon { display: inline; font-size: 2rem; vertical-align: middle; }
+  .prize-desc { color: #8ab4d6; font-size: 0.95rem; }
+
+  /* ─── CHARACTERS ─── */
+  .chars {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin: 18px 0;
+    flex-wrap: wrap;
+  }
+  .char-card {
+    background: rgba(255,255,255,0.07);
+    border: 2px solid rgba(245,197,24,0.3);
+    border-radius: 14px;
+    padding: 10px;
+    text-align: center;
+    width: 100px;
+    transition: transform 0.2s;
+  }
+  .char-card:hover { transform: translateY(-4px); border-color: var(--cr-gold); }
+  .char-card img { width: 70px; height: 70px; object-fit: contain; }
+  .char-name { font-size: 0.72rem; color: #aac8e8; margin-top: 4px; font-weight: 600; }
+
+  /* ─── WINNER COUNT (fake) ─── */
+  .winner-bar {
+    background: rgba(0,229,255,0.08);
+    border: 1px solid rgba(0,229,255,0.3);
+    border-radius: 10px;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    font-size: 0.85rem;
+    color: var(--cr-gem);
+  }
+  .pulse-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--safe-green);
+    animation: dot-pulse 1.2s infinite;
+    flex-shrink: 0;
+  }
+  @keyframes dot-pulse {
+    0%,100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.4); opacity: 0.6; }
+  }
+
+  /* ─── STEPS ─── */
+  .steps-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--cr-gold);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+  }
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    border: 1px solid rgba(255,255,255,0.08);
+    transition: background 0.2s;
+  }
+  .step-num {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--cr-orange), #c45e00);
+    color: #fff;
+    font-weight: 900;
+    font-size: 1rem;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .step-text { font-size: 0.95rem; line-height: 1.4; color: #d0e8ff; }
+  .step-text strong { color: #fff; }
+
+  /* ─── FORM ─── */
+  .form-box {
+    background: linear-gradient(135deg, #0e2147, #162e5e);
+    border: 2px solid rgba(245,197,24,0.4);
+    border-radius: 18px;
+    padding: 24px;
+    margin-bottom: 18px;
+  }
+  .form-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .form-group { margin-bottom: 14px; }
+  .form-label { display: block; font-size: 0.82rem; color: #8ab4d6; margin-bottom: 5px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+  .form-input {
+    width: 100%;
+    background: rgba(0,0,0,0.35);
+    border: 2px solid rgba(255,255,255,0.15);
+    border-radius: 10px;
+    padding: 11px 14px;
+    color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-input:focus { border-color: var(--cr-gold); }
+  .form-input::placeholder { color: rgba(255,255,255,0.3); }
+
+  .btn-claim {
+    width: 100%;
+    background: linear-gradient(135deg, #f5c518, #e8821a, #c45e00);
+    border: none;
+    border-radius: 50px;
+    padding: 16px;
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #1a0e00;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 6px 24px rgba(245,197,24,0.4);
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-claim::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+    animation: shimmer 2s infinite;
+  }
+  @keyframes shimmer { to { left: 100%; } }
+  .btn-claim:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(245,197,24,0.55); }
+
+  /* ─── FAKE REVIEWS ─── */
+  .reviews-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--cr-gold);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .review-card {
+    background: rgba(255,255,255,0.05);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    border: 1px solid rgba(255,255,255,0.07);
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .review-avatar {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    font-size: 1.3rem;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #1c4080, #2d5fa8);
+    flex-shrink: 0;
+  }
+  .review-body { flex: 1; }
+  .review-name { font-weight: 700; font-size: 0.9rem; color: #fff; }
+  .review-stars { color: var(--cr-gold); font-size: 0.85rem; margin-bottom: 2px; }
+  .review-text { font-size: 0.85rem; color: #9ab8d6; }
+
+  /* ─── MODAL ─── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    z-index: 9998;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    backdrop-filter: blur(4px);
+  }
+  .modal-overlay.active { display: flex; }
+  .modal {
+    background: #fff;
+    border-radius: 18px;
+    padding: 0;
+    max-width: 500px;
+    width: 100%;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    animation: modal-pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    color: #1a1a2e;
+    font-family: 'Rajdhani', sans-serif;
+  }
+  @keyframes modal-pop {
+    from { opacity: 0; transform: scale(0.85) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .modal-header {
+    background: linear-gradient(135deg, #c0392b, #e74c3c);
+    color: #fff;
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .modal-icon { font-size: 2rem; flex-shrink: 0; }
+  .modal-title { font-size: 1.2rem; font-weight: 700; line-height: 1.2; }
+  .modal-subtitle { font-size: 0.8rem; opacity: 0.85; }
+  .modal-body { padding: 20px 22px; }
+  .modal-tag {
+    display: inline-block;
+    background: #fff0f0;
+    color: #c0392b;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 1.5px solid #ffb8b8;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .modal-explain {
+    font-size: 1rem;
+    line-height: 1.55;
+    color: #2c2c3e;
+    margin-bottom: 14px;
+  }
+  .modal-tips { background: #f5fff9; border: 1.5px solid #b8f0d0; border-radius: 10px; padding: 12px 14px; margin-bottom: 16px; }
+  .modal-tips-title { font-weight: 700; color: #1dc46b; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+  .modal-tip { font-size: 0.88rem; color: #2c4a38; margin-bottom: 4px; display: flex; gap: 6px; }
+  .modal-tip::before { content: '✓'; color: #1dc46b; font-weight: 700; flex-shrink: 0; }
+  .btn-close {
+    width: 100%;
+    background: linear-gradient(135deg, #1dc46b, #15a356);
+    color: #fff;
+    border: none;
+    padding: 13px;
+    border-radius: 50px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .btn-close:hover { filter: brightness(1.1); transform: translateY(-1px); }
+
+  /* ─── URL BAR ─── */
+  .url-bar-area { text-align: center; margin: 10px 0 16px; }
+  .url-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(0,0,0,0.4);
+    border: 1.5px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 0.82rem;
+    color: #8ab4d6;
+    font-family: monospace;
+    cursor: pointer;
+  }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    text-align: center;
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.25);
+    padding: 20px 16px 40px;
+    line-height: 1.6;
+  }
+
+  /* ─── FLOATING GEMS ─── */
+  .gem-float {
+    position: fixed;
+    font-size: 1.3rem;
+    animation: float-gem linear infinite;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+  @keyframes float-gem {
+    0% { opacity: 0; transform: translateY(100vh) rotate(0deg); }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.4; }
+    100% { opacity: 0; transform: translateY(-20px) rotate(360deg); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Workshop Banner -->
+<div class="workshop-banner">
+  🎓 WORKSHOP UKÁZKA — PHISHING STRÁNKA <span>| Klikej na podezřelé prvky pro vysvětlení ⚠️</span>
+</div>
+
+<!-- Floating gems decoration -->
+<div class="gem-float" style="left:5%; animation-duration:8s; animation-delay:0s;">💎</div>
+<div class="gem-float" style="left:20%; animation-duration:11s; animation-delay:2s;">💎</div>
+<div class="gem-float" style="left:45%; animation-duration:9s; animation-delay:5s;">💎</div>
+<div class="gem-float" style="left:70%; animation-duration:12s; animation-delay:1s;">💎</div>
+<div class="gem-float" style="left:88%; animation-duration:10s; animation-delay:3.5s;">💎</div>
+
+<div class="hero">
+  <div class="logo-area">
+    <div class="logo-icon">
+      <!-- Clash Royale icon from official CDN -->
+      <img src="https://cdn.sanity.io/images/s1zfnkjo/production/c8de7f2b2f2d9af6c5b94fd6b1001c1c55a1a2df-512x512.jpg" alt="CR" onerror="this.style.background='linear-gradient(135deg,#1a3a6e,#c0392b)';this.style.display='flex';this.style.alignItems='center';this.style.justifyContent='center';this.textContent='👑'">
+    </div>
+    <div class="logo-text">Clash <span class="royale">Royale</span></div>
+  </div>
+  <div class="hero-subtitle">Oficiální dárkový program 2024</div>
+
+  <!-- PHISH 1: Fake countdown -->
+  <div class="countdown-bar phish" onclick="showModal('countdown')">
+    <div>
+      <div class="countdown-label">Akce končí za</div>
+      <div class="countdown-digits"><span id="timer">09:47</span></div>
+    </div>
+    <div style="font-size:1.8rem;">⏰</div>
+  </div>
+</div>
+
+<div class="card">
+
+  <!-- Prize Box -->
+  <div class="prize-box">
+    <div class="prize-header">
+      <div class="prize-badge">⚡ Exkluzivní nabídka ⚡</div>
+      <div class="prize-title">
+        <span class="gem-icon">💎</span> 1 000 GEMŮ <span class="gem-icon">💎</span>
+      </div>
+      <div class="prize-desc">Zdarma pro každého hráče Clash Royale!</div>
+    </div>
+
+    <!-- Fake character images using Clash Royale assets -->
+    <div class="chars">
+      <div class="char-card">
+        <img src="https://static.wikia.nocookie.net/clashroyale/images/0/00/Giant_Skeleton_Card.png" alt="Giant Skeleton" onerror="this.style.display='none'">
+        <div class="char-name">Giant Skeleton</div>
+      </div>
+      <div class="char-card">
+        <img src="https://static.wikia.nocookie.net/clashroyale/images/5/55/P.E.K.K.A_Card.png" alt="PEKKA" onerror="this.style.display='none'">
+        <div class="char-name">P.E.K.K.A</div>
+      </div>
+      <div class="char-card">
+        <img src="https://static.wikia.nocookie.net/clashroyale/images/a/a5/Mega_Knight_Card.png" alt="Mega Knight" onerror="this.style.display='none'">
+        <div class="char-name">Mega Knight</div>
+      </div>
+      <div class="char-card">
+        <img src="https://static.wikia.nocookie.net/clashroyale/images/0/04/Electro_Wizard_Card.png" alt="Electro Wizard" onerror="this.style.display='none'">
+        <div class="char-name">Electro Wizard</div>
+      </div>
+    </div>
+
+    <!-- PHISH 2: Fake winner count -->
+    <div class="winner-bar phish" onclick="showModal('winners')">
+      <div class="pulse-dot"></div>
+      <span>🔥 <strong>2 847 hráčů</strong> již dnes získalo své gemy! Zbývá jen <strong>153 míst</strong>.</span>
+    </div>
+
+    <!-- Steps -->
+    <div class="steps-title">📋 Jak získat gemy — 3 jednoduché kroky</div>
+
+    <div class="step phish" onclick="showModal('share')">
+      <div class="step-num">1</div>
+      <div class="step-text"><strong>Sdílej tuto stránku</strong> — pošli odkaz 5 přátelům na WhatsApp nebo Facebook. Systém ověří sdílení automaticky.</div>
+    </div>
+
+    <div class="step phish" onclick="showModal('survey')">
+      <div class="step-num">2</div>
+      <div class="step-text"><strong>Vyplň krátký průzkum</strong> — jen 2 minuty. Tvé odpovědi nám pomohou zlepšit hru.</div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-text"><strong>Zadej svůj tag hráče</strong> a e-mail — gemy budou připsány do 24 hodin!</div>
+    </div>
+
+  </div><!-- /prize-box -->
+
+  <!-- Form -->
+  <div class="form-box">
+    <div class="form-title">🎁 Zadej své údaje a získej gemy</div>
+
+    <!-- PHISH 3: URL bar -->
+    <div class="url-bar-area">
+      <div class="url-bar phish" onclick="showModal('url')">
+        🔒 <span>clash-royale-free-gems-2024.xyz/claim</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Hráčský tag (např. #ABC123)</label>
+      <input type="text" class="form-input" placeholder="#TVŮJ_TAG">
+    </div>
+
+    <!-- PHISH 4: Email collection -->
+    <div class="form-group phish" onclick="showModal('email')" style="border-radius:10px;">
+      <label class="form-label" style="pointer-events:none;">E-mailová adresa ⚠️</label>
+      <input type="email" class="form-input" placeholder="tvuj@email.cz" style="pointer-events:none;" tabindex="-1">
+    </div>
+
+    <!-- PHISH 5: Password -->
+    <div class="form-group phish" onclick="showModal('password')" style="border-radius:10px;">
+      <label class="form-label" style="pointer-events:none;">Heslo ke Clash Royale účtu ⚠️</label>
+      <input type="password" class="form-input" placeholder="Tvoje heslo" style="pointer-events:none;" tabindex="-1">
+    </div>
+
+    <!-- PHISH 6: CTA button -->
+    <button class="btn-claim phish" onclick="showModal('cta')">
+      💎 ZÍSKAT 1 000 GEMŮ ZDARMA 💎
+    </button>
+
+    <div style="text-align:center; font-size:0.75rem; color:#4a6fa5; margin-top:10px;">
+      ✓ Bezpečné &nbsp;|&nbsp; ✓ Ověřeno Supercell &nbsp;|&nbsp; ✓ Bez virů
+    </div>
+  </div>
+
+  <!-- Fake reviews -->
+  <div class="reviews-title">💬 Co říkají ostatní hráči</div>
+
+  <!-- PHISH 7: Fake reviews -->
+  <div class="phish" onclick="showModal('reviews')" style="border-radius:12px;">
+    <div class="review-card">
+      <div class="review-avatar">😎</div>
+      <div class="review-body">
+        <div class="review-name">xXDragonSlayer99Xx</div>
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">Neskutečné! Gemy přišly za 5 minut! Doporučuji všem kamarádům!</div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-avatar">🏆</div>
+      <div class="review-body">
+        <div class="review-name">ClashKing_CZ</div>
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">Zpočátku jsem nevěřil, ale skutečně to funguje! Díky!</div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-avatar">⚡</div>
+      <div class="review-body">
+        <div class="review-name">ProGamer_Praha</div>
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">Rychlé, jednoduché, funguje! Moje oblíbená stránka pro gemy.</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /card -->
+
+<div class="footer">
+  Tato stránka NENÍ affiliována se Supercell ani s hrou Clash Royale. Clash Royale® je registrovaná ochranná známka Supercell Oy.
+  <br>clash-royale-free-gems-2024.xyz &nbsp;|&nbsp; Soukromí &nbsp;|&nbsp; Podmínky &nbsp;|&nbsp; Kontakt
+</div>
+
+<!-- ─────────────── MODAL ─────────────── -->
+<div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-icon" id="modal-icon">⚠️</div>
+      <div>
+        <div class="modal-title" id="modal-title">Phishingový prvek</div>
+        <div class="modal-subtitle" id="modal-subtitle">Kybernetická bezpečnost — workshop</div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-tag" id="modal-tag">⚠️ Znák phishingu</div>
+      <div class="modal-explain" id="modal-explain">Popis se načítá...</div>
+      <div class="modal-tips">
+        <div class="modal-tips-title">✅ Jak se chránit</div>
+        <div id="modal-tips-content"></div>
+      </div>
+      <button class="btn-close" onclick="closeModal()">✓ Rozumím — zavřít</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const data = {
+  countdown: {
+    icon: '⏰',
+    title: 'Falešný odpočet',
+    subtitle: 'Technika naléhavosti (Urgency)',
+    tag: '🧠 Psychologická manipulace',
+    explain: 'Odpočet na stránce NEVYPRŠEL — po obnovení stránky začíná znova od stejné hodnoty. Útočníci ho používají, aby tě donutili jednat rychle a BEZ přemýšlení. Čím méně času na rozmyšlenou, tím menší šance, že odhalíš podvod. Legitimní herní akce Supercell probíhají výhradně přímo v aplikaci Clash Royale.',
+    tips: ['Při vidění odpočtu zpomal, ne zrychli.', 'Ověř nabídku přímo v herní aplikaci.', 'Skutečné akce se neohlašují přes náhodné weby.']
+  },
+  winners: {
+    icon: '🤖',
+    title: 'Falešné statistiky',
+    subtitle: 'Technika sociálního důkazu',
+    tag: '📊 Vymyšlená čísla',
+    explain: 'Čísla „2 847 vítězů" a „zbývá 153 míst" jsou zcela vymyšlená. JavaScript je jednoduše zobrazuje — žádné reálné záznamy neexistují. Tato technika se nazývá sociální důkaz (social proof): pokud to dělají tisíce lidí, musí to být bezpečné, že? Podvodníci tuto psychologickou zkratku zneužívají.',
+    tips: ['Falešná čísla neznamenají legitimitu.', 'Ptej se: kdo tato čísla ověřil?', 'Legitimní soutěže mají ověřitelné výsledky na oficálních kanálech.']
+  },
+  share: {
+    icon: '📤',
+    title: 'Nucené sdílení',
+    subtitle: 'Šíření podvodu pomocí oběti',
+    tag: '🔗 Řetězový podvod',
+    explain: 'Požadavek sdílet stránku 5 přátelům slouží ÚTOČNÍKOVI, ne tobě. Takto se phishingová stránka šíří virálně přes lidi, kteří jí důvěřují — přes kamarády. Nikdy jsme neviděli, že by sdílení ovlivnilo výhru gemů, protože žádné gemy nejsou. Stránka zároveň sbírá informace o sociálních sítích oběti.',
+    tips: ['Nikdy nesdílej podezřelé stránky, i když slibují odměnu.', 'Podvod poslaný kamarádem je stále podvod.', 'Opravdové hry gemy nedávají za sdílení odkazů.']
+  },
+  survey: {
+    icon: '📋',
+    title: 'Platební průzkum',
+    subtitle: 'Skrytá monetizace a sběr dat',
+    tag: '💳 Poplatek nebo data',
+    explain: '„Krátký průzkum" téměř vždy obsahuje: požadavek na platební údaje pro „ověření", předplatné, které se automaticky obnovuje, nebo sběr osobních údajů prodávaných třetím stranám. Gemy z průzkumu nikdy nepřijdou — a ty jsi mezitím zaplatil nebo dal útočníkům cenné informace o sobě.',
+    tips: ['Za obsah do hry se platí jen v oficiálním obchodě hry.', 'Průzkumy za dary jsou téměř vždy podvod.', 'Nikdy nezadávej platební údaje na neověřených webech.']
+  },
+  url: {
+    icon: '🌐',
+    title: 'Podezřelá URL adresa',
+    subtitle: 'Falešná doména imitující Supercell',
+    tag: '🔍 Znák č.1 — Zkontroluj URL',
+    explain: 'Pravá doména Clash Royale je clashroyale.com nebo supercell.com. Tato stránka běží na doméně „clash-royale-free-gems-2024.xyz" — zcela jiná doména s podezřelou příponou .xyz. Ikonka zámku (🔒) jen znamená šifrované připojení, NE že je stránka bezpečná nebo legitimní. I podvodné weby mají HTTPS.',
+    tips: ['Vždy zkontroluj celou URL před zadáním jakýchkoli údajů.', 'Zámek = šifrování, ne bezpečnost obsahu!', 'Supercell nikdy nesdílí gemy přes weby třetích stran.']
+  },
+  email: {
+    icon: '✉️',
+    title: 'Sběr e-mailové adresy',
+    subtitle: 'Phishing na přihlašovací údaje',
+    tag: '📧 Krádež e-mailu',
+    explain: 'Tvůj e-mail bude použit pro: phishingové útoky na tvůj herní a e-mailový účet, spam a prodej databáze, nebo pokusy o přihlášení ke kombinaci e-mail+heslo. Skutečný Clash Royale tě nikdy nežádá o e-mail přes webové stránky třetích stran — vše probíhá přes Google Play nebo App Store.',
+    tips: ['Nikdy nezadávej přihlašovací e-mail na cizích webech.', 'Používej různé e-maily pro různé služby.', 'Zapni dvoufaktorové ověření (2FA) na herním účtu.']
+  },
+  password: {
+    icon: '🔑',
+    title: 'POŽADAVEK NA HESLO!',
+    subtitle: 'Nejzávažnější znak phishingu',
+    tag: '🚨 NEJVĚTŠÍ VAROVÁNÍ',
+    explain: 'TOTO JE NEJVĚTŠÍ ČERVENÁ VLAJKA. Žádná legitimní hra, web nebo soutěž tě nikdy nepožádá o heslo k tvému hernímu účtu. Pokud toto pole vyplníš, útočník získá přímý přístup k tvému Clash Royale účtu — a k dalším účtům, kde používáš stejné heslo. Heslo se ukládá přímo na server podvodníka.',
+    tips: ['NIKDY nikomu nesděluj heslo — ani „podpoře".', 'Pokud jsi zadal heslo, okamžitě ho změň!', 'Hesla jsou tajná — žádná hra je nikdy nežádá přes web.']
+  },
+  cta: {
+    icon: '🖱️',
+    title: 'Falešné tlačítko CTA',
+    subtitle: 'Finální past pro oběť',
+    tag: '⚡ Urgentní výzva k akci',
+    explain: 'Tlačítko „ZÍSKAT GEMY ZDARMA" je navrženo tak, aby bylo co nejvíc přitažlivé a aby tě přimělo jednat bez přemýšlení. Po kliknutí může nastat: přesměrování na platební stránku, stažení malwaru, nebo odeslání tvých dat útočníkovi. Žádné gemy samozřejmě nepřijdou. Útočník má co chtěl — tvoje data.',
+    tips: ['Pokud je to „příliš dobré", je to podvod.', 'Gemy v Clash Royale se kupují jen v herním obchodě.', 'Před kliknutím vždy přečti celou stránku pozorně.']
+  },
+  reviews: {
+    icon: '💬',
+    title: 'Vymyšlené recenze',
+    subtitle: 'Falešný sociální důkaz',
+    tag: '🤥 Falešné hodnocení',
+    explain: 'Všechny recenze jsou vygenerované nebo vymyšlené. Útočníci je snadno napíší sami nebo zakoupí. Hráčská jména jako „xXDragonSlayer99Xx" jsou typická pro cílovou skupinu (gamery) a vyvolávají důvěru. Všimni si: každá recenze má 5 hvězdiček, neexistuje žádná negativní recenze. V reálném světě žádný produkt nemá 100% pozitivní hodnocení.',
+    tips: ['Skepticky přistupuj k recenzím bez možnosti ověření.', 'Hledej recenze na nezávislých platformách (Reddit, fóra).', 'Všechny 5hvězdičkové recenze jsou podezřelé.']
+  }
+};
+
+function showModal(key) {
+  const d = data[key];
+  document.getElementById('modal-icon').textContent = d.icon;
+  document.getElementById('modal-title').textContent = d.title;
+  document.getElementById('modal-subtitle').textContent = d.subtitle;
+  document.getElementById('modal-tag').textContent = d.tag;
+  document.getElementById('modal-explain').textContent = d.explain;
+  const tc = document.getElementById('modal-tips-content');
+  tc.innerHTML = d.tips.map(t => `<div class="modal-tip">${t}</div>`).join('');
+  document.getElementById('modal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
+
+// Fake countdown that resets
+let seconds = 587;
+function tick() {
+  seconds = Math.max(0, seconds - 1);
+  if (seconds <= 0) seconds = 599;
+  const m = Math.floor(seconds / 60);
+  const s = seconds % 60;
+  const el = document.getElementById('timer');
+  if (el) el.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+setInterval(tick, 1000);
+</script>
+</body>
+</html>
